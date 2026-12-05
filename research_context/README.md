@@ -1,4 +1,4 @@
-# Research context index (v1)
+# Research context index (workflow V2; schema v1)
 
 This branch is a **control-plane index**, not the source tree for scientific development.
 It is intentionally separate from the historical main branch and experimental branches.
@@ -68,3 +68,7 @@ The index must not contain private chat details, private workspace identifiers o
 - [DataLad](https://github.com/datalad/datalad)
 
 These are design references, not installed dependencies or evidence of scientific novelty.
+
+## V2 integration and automated checks
+
+`research/integration` is a candidate engineering baseline with reviewed scientific code, exact paper-note copies and bounded CI; its status is in STATE.json. The context branch is never a scientific development baseline. `validate.py` checks JSON consistency and Git object/path existence on context pushes. Branch drift is reported for review, not interpreted as scientific failure. CI is not an automatic merge or a scientific acceptance gate. Read actual run status separately. See `EXTERNAL_TRIAGE.md` for preliminary external-source review; this is not a finalized research direction.

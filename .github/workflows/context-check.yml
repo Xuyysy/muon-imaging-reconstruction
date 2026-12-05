@@ -1,0 +1,20 @@
+name: Research context consistency
+on:
+  push:
+    branches: ["research/context"]
+permissions:
+  contents: read
+concurrency:
+  group: research-context
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate immutable references and state
+        run: python3 research_context/validate.py

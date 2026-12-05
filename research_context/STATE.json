@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1,
+  "revision": 2,
   "as_of": "2026-12-05",
   "repository": "Xuyysy/muon-imaging-reconstruction",
   "context_branch": "research/context",
@@ -34,6 +34,11 @@
       "branch": "codex/geant4-track-identity-audit",
       "sha": "1d3ed8cd6ba366d23596c7ca32ba654df14dc921",
       "purpose": "separate Geant4 data reliability diagnostic, not a production fix"
+    },
+    "integration": {
+      "branch": "research/integration",
+      "sha": "e96ab802f36c8383018e1f86290eb400fe002eb1",
+      "purpose": "CI-checked engineering candidate; reviewed science and exact paper-note blobs; no new science"
     }
   },
   "science": {
@@ -166,18 +171,32 @@
       "path": "sci_method/paper_notes/CLAIMS_AND_EVIDENCE.md",
       "status": "E1-E9_synchronized"
     },
-    "visibility_at_review": "public; do not publish private workspace or chat material"
+    "visibility_at_review": "public; do not publish private workspace or chat material",
+    "integration": {
+      "ref": "integration",
+      "path": "sci_method/INTEGRATION.md",
+      "status": "candidate_ci_passed_draft_unmerged",
+      "pr": 2,
+      "verified_push_run": 47462103875,
+      "verified_pr_run": 47462133836,
+      "limits": "Stage-1 scientific source and archived data unchanged; four paper-note blobs match notes ref. Track audit separate. PR1 and PR2 unmerged."
+    },
+    "context_validation": {
+      "status": "configured",
+      "path": ".github/workflows/context-check.yml",
+      "limits": "Read-only schema, immutable Git blob paths, revision and ID checks on context pushes; live branch drift warning. Inspect actual CI status; not scientific validation or branch protection."
+    }
   },
   "tasks": [
     {
       "id": "R0",
-      "status": "documentation_complete_integration_pending",
-      "scope": "Context index and E1-E9 notes synchronized; automation PR remains draft, no main merge."
+      "status": "integration_candidate_ci_passed",
+      "scope": "V2 candidate integration branch, existing narrow CI passes; context validation configured; no main merge."
     },
     {
       "id": "R1",
-      "status": "next_proposed",
-      "scope": "Current literature and bounded mathematical feasibility review of finite calibration error, exact scale/likelihood comparators and power; identify falsifiable incremental value; no new simulation.",
+      "status": "initial_external_code_triage_complete_feasibility_pending",
+      "scope": "Read-only literature and feasibility: compare reliable task-specific structure detection under finite calibration with classical exact/likelihood tests, NAMT conditional diagonal covariance and full covariance. Consider detectability/geometry limits as alternative; no new scientific experiment.",
       "acceptance": "Document closest prior art, physically defensible nuisance model, strong baselines, failure/stop criteria; do not claim novelty or authorize further experiments."
     },
     {
@@ -212,6 +231,11 @@
         "path": "sci_method/paper_notes/CLAIMS_AND_EVIDENCE.md"
       }
     ],
-    "instruction": "Verify live refs, then start read-only targeted literature and scientific feasibility review; do not rerun stage1 or launch new compute."
+    "instruction": "Check live refs and actual context/integration CI. Complete R1 with a defensible physical nuisance model, classical exact tests, NAMT/full-covariance comparison and falsification/stop conditions. Review initial external triage; no new computation or direction freeze."
+  },
+  "external_review": {
+    "status": "initial_read_only_triage_not_novelty",
+    "path": "research_context/EXTERNAL_TRIAGE.md",
+    "namt_commit": "35b91bf75ed50ed279c0ce973ac458193c543dea"
   }
 }
