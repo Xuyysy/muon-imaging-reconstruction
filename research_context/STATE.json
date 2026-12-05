@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 9,
+  "revision": 10,
   "as_of": "2026-12-05",
   "repository": "Xuyysy/muon-imaging-reconstruction",
   "context_branch": "research/context",
@@ -185,13 +185,13 @@
     "context_validation": {
       "status": "configured",
       "path": ".github/workflows/context-check.yml",
-      "limits": "Read-only schema, immutable Git blob paths, revision and ID checks on context pushes; live branch drift warning. Inspect actual CI status; not scientific validation or branch protection."
+      "limits": "Read-only schema, immutable Git blob paths, revision and ID checks on context pushes; live branch drift warning. Private compute index reconciled manually through authorized handoff; public CI does not verify private compute state. Inspect actual CI status; not scientific validation or branch protection."
     },
     "compute_backend": {
-      "status": "hybrid_manual_dot_short_replay_passed_hosted_comparison_pending",
-      "policy": "Hosted bounded CI and explicitly approved small checks; Dot foreground CPU-intensive tasks with adaptive resource use; GitHub-first evidence handoff.",
-      "limits": "Reviewed short engineering replay: 18,000 events, 18 launches, 9 matched reported CSV pairs, approximately 6.02x within-Dot speedup. Archive and logs independently checked; raw CSV remote, sustained/cross-backend performance, restartable production scheduler, machine rebuild persistence and scientific data contract not established. No additional event budget approved.",
-      "next": "Design bounded restartable batch driver with zero-event synthetic tests and propose matched hosted-runner comparison; obtain separate approval for any new Geant4 event budget. Resolve data-contract blocker before scientific data generation. Scientific next_action unchanged."
+      "status": "hybrid_dot_short_replay_passed_dual_index_and_synthetic_ledger_pending_validation",
+      "policy": "Hosted bounded CI and explicitly approved small checks; Dot manual foreground CPU-intensive tasks with adaptive resource use; GitHub-first evidence handoff. Read the private compute checkpoint via authorized handoff alongside this scientific index.",
+      "limits": "Short replay 18,000 events/18 launches, 9 matching reported CSV pairs, 6.02x within-Dot speedup; event budget exhausted. Reviewed text archive/logs only, raw CSV remote. Synthetic-only sequential ledger prototype implemented but not executed or validated; production parallel scheduler, rebuild persistence, durable storage, cross-backend comparison and scientific data contract remain open. No additional Geant4 event budget authorized.",
+      "next": "Proposed zero-event synthetic ledger tests on Dot, exact approved manifest from private compute index required. Review results before production driver design; separately approve matched hosted comparison and resolve physical data contract before scientific data generation. Scientific next_action unchanged."
     }
   },
   "tasks": [
