@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "as_of": "2026-12-05",
+  "repository": "Xuyysy/muon-imaging-reconstruction",
+  "context_branch": "research/context",
+  "refs": {
+    "main": {
+      "branch": "main",
+      "sha": "7e66b72dead8028a9aa3f5958cdecd6ae12bfa0c",
+      "purpose": "historical PoCA baseline; NOT current scientific starting point"
+    },
+    "stage0": {
+      "branch": "codex/sci-ml-credibility-stage0",
+      "sha": "b57ba0e8bbe2c930a7b473a34a0d90901708bda1",
+      "purpose": "limited mathematical review"
+    },
+    "science": {
+      "branch": "codex/sci-ml-nonneural-feasibility",
+      "sha": "7626414945133244d39842abd45cfc7033f700be",
+      "purpose": "latest reviewed scientific checkpoint"
+    },
+    "notes": {
+      "branch": "codex/sci-paper-notes-sync",
+      "sha": "edd82917b020ed4e0c497bc2ca926ae046522e13",
+      "purpose": "paper notes E1-E9 synchronized, documentation only"
+    },
+    "automation": {
+      "branch": "codex/science-automation-v1",
+      "sha": "f40c286719cd15aedb79d4ce306ed1dde76bbbc4",
+      "purpose": "engineering draft, not integrated"
+    },
+    "track_audit": {
+      "branch": "codex/geant4-track-identity-audit",
+      "sha": "1d3ed8cd6ba366d23596c7ca32ba654df14dc921",
+      "purpose": "separate Geant4 data reliability diagnostic, not a production fix"
+    }
+  },
+  "science": {
+    "checkpoint": "science",
+    "status": "reviewed_limited_model",
+    "decision": "B: defer H1/H2 ML training",
+    "scope": "Four-plane scattering, fixed momentum Gaussian covariance model; B2 exploratory, not frozen SCI direction.",
+    "review_boundary": "Prior independent audit checked mathematics, source/reports and key Q/LR probabilities, not full independent rerun. Current checkpoint update is documentation only.",
+    "next_candidate": "Finite calibration uncertainty and reliable structure tests; targeted novelty/feasibility review before committing to a new method.",
+    "blocked": [
+      "Unknown background/momentum/shared paths and non-Gaussian physics lack the limited finite-sample guarantee.",
+      "H1/H2 have no demonstrated independent ML gain.",
+      "No new frozen cross-scene validation or physical Geant4 transfer of B2.",
+      "Historic six-scenario gate was prepared but experiment not run."
+    ]
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "status": "superseded",
+      "decision": "Explore H1/H2 after nonneural gate; no training commitment",
+      "source": {
+        "ref": "stage0",
+        "path": "sci_method/studies/ml-credibility-stage0-001/NEXT_STAGE_PLAN.md"
+      },
+      "superseded_by": "D02"
+    },
+    {
+      "id": "D02",
+      "status": "active",
+      "decision": "B: defer training; test statistical applicability and incremental value first",
+      "supersedes": "D01",
+      "source": {
+        "ref": "science",
+        "path": "sci_method/studies/ml-nonneural-feasibility-001/NEXT_DECISION.md"
+      }
+    },
+    {
+      "id": "D03",
+      "status": "active_workflow",
+      "decision": "Prefer direct GitHub implementation; Codex if materially helpful, give copy-ready task without separate pre-question; researcher decides execution. Major resource, protocol, direction and main-merge approvals remain separate.",
+      "source": {
+        "ref": "automation",
+        "path": "sci_method/RESEARCH_AUTOMATION.md"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "level": "model_proof",
+      "summary": "Four equal depth layers have null vector (-1,3,-3,1) in specified FE Gaussian model; not all Geant4 geometries.",
+      "ref": "stage0",
+      "path": "sci_method/studies/ml-credibility-stage0-001/MATHEMATICAL_REVIEW.md"
+    },
+    {
+      "id": "E2",
+      "level": "method_boundary",
+      "summary": "Fixed candidate-independent auditor cannot attribute its validity to CNN; selection bias still matters.",
+      "ref": "stage0",
+      "path": "sci_method/studies/ml-credibility-stage0-001/METHODOLOGY_REVIEW.md"
+    },
+    {
+      "id": "E3",
+      "level": "proof_and_synthetic_numerics",
+      "summary": "Correlated hit residual covariance; synthetic 100k kick check max relative error .238%; not Geant4.",
+      "ref": "stage0",
+      "path": "sci_method/FORWARD_MODEL.md"
+    },
+    {
+      "id": "E4",
+      "level": "development_negative",
+      "summary": "Adaptive split 6/200 vs BIC 0/200 on old records; later 16/200 independent flow. No superiority.",
+      "ref": "stage0",
+      "path": "sci_method/ADAPTIVE_AUDIT_FIX_RESULTS.md"
+    },
+    {
+      "id": "E5",
+      "level": "unverified_hypothesis",
+      "summary": "H1/H2 are not trained or validated; status updated by E7/E8.",
+      "ref": "notes",
+      "path": "sci_method/paper_notes/RESEARCH_QUESTIONS.md"
+    },
+    {
+      "id": "E6",
+      "level": "model_proof_and_numerics",
+      "summary": "Known SPD background/PSD response, Gaussian independent single ROI: Q boundary chi-square; fixed-alternative LR .76536 vs Q .60817 at specified point.",
+      "ref": "science",
+      "path": "sci_method/studies/ml-nonneural-feasibility-001/STATISTICAL_TEST_REVIEW.md"
+    },
+    {
+      "id": "E7",
+      "level": "development_synthetic",
+      "summary": "6 scenes x128; strong-signal MAP/score to conditional oracle gap .01929 discoveries/trial; no ML training basis.",
+      "ref": "science",
+      "path": "sci_method/studies/ml-nonneural-feasibility-001/CANDIDATE_BUDGET_REVIEW.md"
+    },
+    {
+      "id": "E8",
+      "level": "microbenchmark",
+      "summary": "8-parameter MLE ordinary initialization 17.557 ms; no training amortization basis.",
+      "ref": "science",
+      "path": "sci_method/studies/ml-nonneural-feasibility-001/SOLVER_COST_REVIEW.md"
+    },
+    {
+      "id": "E9",
+      "level": "model_counterexample",
+      "summary": "True covariance 1.05 C*, N=40, nominal .025 rejection becomes .067351; not real detector rate.",
+      "ref": "science",
+      "path": "sci_method/studies/ml-nonneural-feasibility-001/AUTONOMOUS_EXPLORATION.md"
+    }
+  ],
+  "engineering": {
+    "automation": {
+      "pr": 1,
+      "status": "open_draft_unmerged",
+      "ref": "automation",
+      "last_reviewed_ci": 42560176818,
+      "result": "success",
+      "limits": "Stage1 narrow unit tests/archive integrity; manual replay not activated or run. Artifacts retention 14 days."
+    },
+    "data_contract": {
+      "status": "open_blocker_before_new_Geant4",
+      "ref": "track_audit",
+      "path": "B1/diagnostics/track-identity-001/AUDIT_RESULTS.md",
+      "summary": "One mixed primary-muon/secondary-electron four-hit event in 997 current-rule-complete events; zero in 9966 in second run. No production fix. Align kinetic energy vs momentum and verify provenance."
+    },
+    "paper_ledger": {
+      "ref": "notes",
+      "path": "sci_method/paper_notes/CLAIMS_AND_EVIDENCE.md",
+      "status": "E1-E9_synchronized"
+    },
+    "visibility_at_review": "public; do not publish private workspace or chat material"
+  },
+  "tasks": [
+    {
+      "id": "R0",
+      "status": "documentation_complete_integration_pending",
+      "scope": "Context index and E1-E9 notes synchronized; automation PR remains draft, no main merge."
+    },
+    {
+      "id": "R1",
+      "status": "next_proposed",
+      "scope": "Current literature and bounded mathematical feasibility review of finite calibration error, exact scale/likelihood comparators and power; identify falsifiable incremental value; no new simulation.",
+      "acceptance": "Document closest prior art, physically defensible nuisance model, strong baselines, failure/stop criteria; do not claim novelty or authorize further experiments."
+    },
+    {
+      "id": "R2",
+      "status": "blocked_pending_design_and_approval",
+      "scope": "Define and validate Geant4 primary-track input contract and consistent physical conditions before any new physics validation."
+    },
+    {
+      "id": "R3",
+      "status": "not_authorized",
+      "scope": "Small statistical/calibration implementation and synthetic verification only after R1 protocol and budget approval."
+    },
+    {
+      "id": "R4",
+      "status": "on_hold",
+      "scope": "New Geant4 transfer, frozen confirmation or ML training; separate approval required."
+    }
+  ],
+  "next_action": {
+    "task": "R1",
+    "read": [
+      {
+        "ref": "science",
+        "path": "sci_method/studies/ml-nonneural-feasibility-001/NEXT_DECISION.md"
+      },
+      {
+        "ref": "science",
+        "path": "sci_method/studies/ml-nonneural-feasibility-001/AUTONOMOUS_EXPLORATION.md"
+      },
+      {
+        "ref": "notes",
+        "path": "sci_method/paper_notes/CLAIMS_AND_EVIDENCE.md"
+      }
+    ],
+    "instruction": "Verify live refs, then start read-only targeted literature and scientific feasibility review; do not rerun stage1 or launch new compute."
+  }
+}
