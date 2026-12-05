@@ -11,8 +11,14 @@ Do not check out this branch as a substitute for that commit.
    delivery. A newer timestamp or a green CI run is not independent scientific acceptance.
 3. Read the relevant SHA-pinned evidence reports only; load historical logs only
    when resolving a conflict or auditing a claim. Never rely on old chat text alone.
-4. State the latest accepted scientific checkpoint, current blockers, and one next
-   action. Do not repeat an already completed study. Treat proposals as proposals.
+4. If the authorized private handoff entry links a separate compute-state index,
+   read its live revision and fixed checkpoint. Inspect newer result manifests for
+   the active compute task, then verify the relevant pinned evidence and budget.
+   If access is unavailable, report compute state as unknown; never rerun to fill
+   the gap. A worker completion notice is not review acceptance.
+5. State the latest accepted scientific and, when relevant, compute checkpoints,
+   blockers and next action. Do not repeat completed tasks, reset reservations,
+   or treat proposals as approvals.
 
 ## Execution
 - Prefer direct repository work for scoped edits, branch/PR management, tests,
@@ -45,7 +51,12 @@ Do not check out this branch as a substitute for that commit.
    full state in Notion. On a partial failure mark sync incomplete and repair
    the pointer rather than writing new science. Never claim a sync occurred
    outside an actual session or configured service.
-5. Git history is the audit trail; keep STATE.json compact. CI artifacts may
+5. For remote-compute deliveries, reconcile the private compute index first,
+   then update the public engineering summary when materially changed, and finally
+   reconcile the private handoff pointers to both verified commits. Do not expose
+   private repository links in this public branch. Never silently reset budget or
+   repeat work to repair an incomplete sync. No background sync is assumed.
+6. Git history is the audit trail; keep STATE.json compact. CI artifacts may
    expire and are not the durable scientific archive.
 
 See `research_context/README.md` for schema and maintenance details.
