@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 3,
+  "revision": 4,
   "as_of": "2026-12-05",
   "repository": "Xuyysy/muon-imaging-reconstruction",
   "context_branch": "research/context",
@@ -22,8 +22,8 @@
     },
     "notes": {
       "branch": "codex/sci-paper-notes-sync",
-      "sha": "1eb1bcbcf306b4ddf5876180eea053123bad29a9",
-      "purpose": "E1-E9 unchanged; R1 targeted calibration feasibility memo, documentation only"
+      "sha": "24dccf46e1f32487a0f3c2be4d0b837b2a030d42",
+      "purpose": "E1-E9 unchanged; R1 and R2 feasibility memos, documentation only"
     },
     "automation": {
       "branch": "codex/science-automation-v1",
@@ -46,13 +46,14 @@
     "status": "reviewed_limited_model",
     "decision": "B: defer H1/H2 ML training",
     "scope": "Four-plane scattering, fixed momentum Gaussian covariance model; B2 exploratory, not frozen SCI direction.",
-    "review_boundary": "Prior independent audit checked mathematics, source/reports and key Q/LR probabilities, not full independent rerun. Current checkpoint update is documentation only.",
-    "next_candidate": "R1 targeted review complete; positive novelty/feasibility gate not passed. Check measurable matched-reference task and physical nuisance/transfer contract before proposing R3; classical F/permutation/likelihood first.",
+    "review_boundary": "Prior independent audit checked mathematics, source/reports and key Q/LR probabilities, not full independent rerun. R1/R2 updates are documentation only.",
+    "next_candidate": "R2 read-only inventory complete; positive physical-transfer gate not passed. Stop before R3; seek actual matched-reference acquisition/control specifications or researcher decision on scoped detectability alternative.",
     "blocked": [
       "Unknown background/momentum/shared paths and non-Gaussian physics lack the limited finite-sample guarantee.",
       "H1/H2 have no demonstrated independent ML gain.",
       "No new frozen cross-scene validation or physical Geant4 transfer of B2.",
-      "Historic six-scenario gate was prepared but experiment not run."
+      "Historic six-scenario gate was prepared but experiment not run.",
+      "R2: no verified real matched-reference acquisition, observable momentum/path contract, independent drift bounds or minimal useful effect/exposure requirement."
     ]
   },
   "decisions": [
@@ -169,7 +170,7 @@
     "paper_ledger": {
       "ref": "notes",
       "path": "sci_method/paper_notes/CLAIMS_AND_EVIDENCE.md",
-      "status": "E1-E9_unchanged_R1_planning_memo_added"
+      "status": "E1-E9_unchanged_R1_R2_planning_memos_added"
     },
     "visibility_at_review": "public; do not publish private workspace or chat material",
     "integration": {
@@ -206,8 +207,13 @@
     },
     {
       "id": "R2",
-      "status": "blocked_pending_design_and_approval",
-      "scope": "Define and validate Geant4 primary-track input contract and consistent physical conditions before any new physics validation."
+      "status": "inventory_design_complete_positive_transfer_gate_not_passed",
+      "scope": "Read-only inventory and proposed primary-track/provenance, matched-reference and physical nuisance contract; production validation remains blocked.",
+      "outcome": "Existing ideal U/empty development assets identified; no verified real calibration transfer, observable path/momentum or drift bound. No production change, raw reanalysis or run.",
+      "review": {
+        "ref": "notes",
+        "path": "sci_method/paper_notes/R2_PHYSICAL_CONTRACT_REVIEW.md"
+      }
     },
     {
       "id": "R3",
@@ -225,6 +231,10 @@
     "read": [
       {
         "ref": "notes",
+        "path": "sci_method/paper_notes/R2_PHYSICAL_CONTRACT_REVIEW.md"
+      },
+      {
+        "ref": "notes",
         "path": "sci_method/paper_notes/R1_CALIBRATION_FEASIBILITY.md"
       },
       {
@@ -232,7 +242,7 @@
         "path": "B1/diagnostics/track-identity-001/AUDIT_RESULTS.md"
       }
     ],
-    "instruction": "Read-only inventory/design: establish whether a measurable matched reference task, calibration transfer, observable path/momentum and bounded drift contract can be specified using existing detector/data documentation. No production fix, new run, direction freeze or R3 implementation without approval. If not feasible, recommend stop/alternative for researcher decision."
+    "instruction": "Researcher decision required: obtain actual matched-reference acquisition/control specifications and re-review transfer; if unavailable, consider separately approving scoped identifiable-contrast/detectability alternative feasibility review against classical Fisher/profile/singular-value analysis and MINT/TomOpt. Do not implement R3, change direction, fix production, run Geant4 or train without separate approval."
   },
   "external_review": {
     "status": "targeted_feasibility_review_complete_not_novelty",
