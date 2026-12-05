@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 4,
+  "revision": 5,
   "as_of": "2026-12-05",
   "repository": "Xuyysy/muon-imaging-reconstruction",
   "context_branch": "research/context",
@@ -186,6 +186,12 @@
       "status": "configured",
       "path": ".github/workflows/context-check.yml",
       "limits": "Read-only schema, immutable Git blob paths, revision and ID checks on context pushes; live branch drift warning. Inspect actual CI status; not scientific validation or branch protection."
+    },
+    "compute_backend": {
+      "status": "hybrid_policy_recorded_deployment_pending",
+      "policy": "Hosted CI for bounded builds/tests and approved small validation; explicitly initiated remote batch execution for CPU-intensive work where resource/lifecycle checks pass. No persistent self-hosted runner planned.",
+      "limits": "No verified persistent listener or installed Geant4 remote environment; do not rely on detached processes. No new simulations, paid capacity, or automatic experimental runs authorized.",
+      "next": "G0.1 candidate: verify pinned Geant4 11.2.2 user-space environment and headless build with zero generated events; keep results separate from scientific evidence. Subsequent bounded engineering smoke test requires explicit event budget approval. Scientific next_action unchanged."
     }
   },
   "tasks": [
