@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 8,
+  "revision": 9,
   "as_of": "2026-12-05",
   "repository": "Xuyysy/muon-imaging-reconstruction",
   "context_branch": "research/context",
@@ -188,10 +188,10 @@
       "limits": "Read-only schema, immutable Git blob paths, revision and ID checks on context pushes; live branch drift warning. Inspect actual CI status; not scientific validation or branch protection."
     },
     "compute_backend": {
-      "status": "hybrid_manual_handoff_build_headless_initialization_passed",
-      "policy": "Hosted bounded CI and explicitly approved small checks; remote foreground CPU-intensive tasks with adaptive resource use; GitHub-first evidence handoff.",
-      "limits": "Headless initialization of the pinned binary and zero-event environment build reviewed; no event-generating execution, production track-identity fix, cross-machine rebuild verification, or runner registration established. Existing scientific data-contract blocker remains.",
-      "next": "Candidate G0.2a engineering-only serial/parallel replay benchmark: separate explicit approval required for exact 18000-event total, 18-launch and time/resource limits. No scientific data generation/claim; physical-data contract and scientific next_action unchanged."
+      "status": "hybrid_manual_dot_short_replay_passed_hosted_comparison_pending",
+      "policy": "Hosted bounded CI and explicitly approved small checks; Dot foreground CPU-intensive tasks with adaptive resource use; GitHub-first evidence handoff.",
+      "limits": "Reviewed short engineering replay: 18,000 events, 18 launches, 9 matched reported CSV pairs, approximately 6.02x within-Dot speedup. Archive and logs independently checked; raw CSV remote, sustained/cross-backend performance, restartable production scheduler, machine rebuild persistence and scientific data contract not established. No additional event budget approved.",
+      "next": "Design bounded restartable batch driver with zero-event synthetic tests and propose matched hosted-runner comparison; obtain separate approval for any new Geant4 event budget. Resolve data-contract blocker before scientific data generation. Scientific next_action unchanged."
     }
   },
   "tasks": [
