@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 7,
+  "revision": 8,
   "as_of": "2026-12-05",
   "repository": "Xuyysy/muon-imaging-reconstruction",
   "context_branch": "research/context",
@@ -188,10 +188,10 @@
       "limits": "Read-only schema, immutable Git blob paths, revision and ID checks on context pushes; live branch drift warning. Inspect actual CI status; not scientific validation or branch protection."
     },
     "compute_backend": {
-      "status": "hybrid_manual_handoff_and_zero_event_build_passed_runtime_pending",
-      "policy": "Hosted bounded CI and explicitly approved small checks; remote foreground tasks for CPU-intensive workloads, adaptive resource maximization within approved budgets; GitHub-first evidence handoff.",
-      "limits": "Zero-event installation/build and text archive integrity reviewed; headless runtime, machine rebuild persistence, independent binary verification, scientific data contract and runner registration not established. No new simulation events or paid capacity authorized.",
-      "next": "Propose one bounded zero-event headless initialization check using verified installed environment, then separate G0.2 budget/data-contract review. Scientific next_action unchanged."
+      "status": "hybrid_manual_handoff_build_headless_initialization_passed",
+      "policy": "Hosted bounded CI and explicitly approved small checks; remote foreground CPU-intensive tasks with adaptive resource use; GitHub-first evidence handoff.",
+      "limits": "Headless initialization of the pinned binary and zero-event environment build reviewed; no event-generating execution, production track-identity fix, cross-machine rebuild verification, or runner registration established. Existing scientific data-contract blocker remains.",
+      "next": "Candidate G0.2a engineering-only serial/parallel replay benchmark: separate explicit approval required for exact 18000-event total, 18-launch and time/resource limits. No scientific data generation/claim; physical-data contract and scientific next_action unchanged."
     }
   },
   "tasks": [
