@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 3,
   "as_of": "2026-12-05",
   "repository": "Xuyysy/muon-imaging-reconstruction",
   "context_branch": "research/context",
@@ -22,8 +22,8 @@
     },
     "notes": {
       "branch": "codex/sci-paper-notes-sync",
-      "sha": "edd82917b020ed4e0c497bc2ca926ae046522e13",
-      "purpose": "paper notes E1-E9 synchronized, documentation only"
+      "sha": "1eb1bcbcf306b4ddf5876180eea053123bad29a9",
+      "purpose": "E1-E9 unchanged; R1 targeted calibration feasibility memo, documentation only"
     },
     "automation": {
       "branch": "codex/science-automation-v1",
@@ -47,7 +47,7 @@
     "decision": "B: defer H1/H2 ML training",
     "scope": "Four-plane scattering, fixed momentum Gaussian covariance model; B2 exploratory, not frozen SCI direction.",
     "review_boundary": "Prior independent audit checked mathematics, source/reports and key Q/LR probabilities, not full independent rerun. Current checkpoint update is documentation only.",
-    "next_candidate": "Finite calibration uncertainty and reliable structure tests; targeted novelty/feasibility review before committing to a new method.",
+    "next_candidate": "R1 targeted review complete; positive novelty/feasibility gate not passed. Check measurable matched-reference task and physical nuisance/transfer contract before proposing R3; classical F/permutation/likelihood first.",
     "blocked": [
       "Unknown background/momentum/shared paths and non-Gaussian physics lack the limited finite-sample guarantee.",
       "H1/H2 have no demonstrated independent ML gain.",
@@ -169,7 +169,7 @@
     "paper_ledger": {
       "ref": "notes",
       "path": "sci_method/paper_notes/CLAIMS_AND_EVIDENCE.md",
-      "status": "E1-E9_synchronized"
+      "status": "E1-E9_unchanged_R1_planning_memo_added"
     },
     "visibility_at_review": "public; do not publish private workspace or chat material",
     "integration": {
@@ -195,9 +195,14 @@
     },
     {
       "id": "R1",
-      "status": "initial_external_code_triage_complete_feasibility_pending",
+      "status": "targeted_review_complete_positive_gate_not_passed",
       "scope": "Read-only literature and feasibility: compare reliable task-specific structure detection under finite calibration with classical exact/likelihood tests, NAMT conditional diagonal covariance and full covariance. Consider detectability/geometry limits as alternative; no new scientific experiment.",
-      "acceptance": "Document closest prior art, physically defensible nuisance model, strong baselines, failure/stop criteria; do not claim novelty or authorize further experiments."
+      "acceptance": "Document closest prior art, physically defensible nuisance model, strong baselines, failure/stop criteria; do not claim novelty or authorize further experiments.",
+      "outcome": "Exact F and exchangeability baselines defeat scalar-calibration novelty; unrestricted signal-shaped drift is unidentifiable. Conditional candidate only; no new experiment or direction approval.",
+      "review": {
+        "ref": "notes",
+        "path": "sci_method/paper_notes/R1_CALIBRATION_FEASIBILITY.md"
+      }
     },
     {
       "id": "R2",
@@ -216,26 +221,26 @@
     }
   ],
   "next_action": {
-    "task": "R1",
+    "task": "R2",
     "read": [
       {
-        "ref": "science",
-        "path": "sci_method/studies/ml-nonneural-feasibility-001/NEXT_DECISION.md"
-      },
-      {
-        "ref": "science",
-        "path": "sci_method/studies/ml-nonneural-feasibility-001/AUTONOMOUS_EXPLORATION.md"
-      },
-      {
         "ref": "notes",
-        "path": "sci_method/paper_notes/CLAIMS_AND_EVIDENCE.md"
+        "path": "sci_method/paper_notes/R1_CALIBRATION_FEASIBILITY.md"
+      },
+      {
+        "ref": "track_audit",
+        "path": "B1/diagnostics/track-identity-001/AUDIT_RESULTS.md"
       }
     ],
-    "instruction": "Check live refs and actual context/integration CI. Complete R1 with a defensible physical nuisance model, classical exact tests, NAMT/full-covariance comparison and falsification/stop conditions. Review initial external triage; no new computation or direction freeze."
+    "instruction": "Read-only inventory/design: establish whether a measurable matched reference task, calibration transfer, observable path/momentum and bounded drift contract can be specified using existing detector/data documentation. No production fix, new run, direction freeze or R3 implementation without approval. If not feasible, recommend stop/alternative for researcher decision."
   },
   "external_review": {
-    "status": "initial_read_only_triage_not_novelty",
+    "status": "targeted_feasibility_review_complete_not_novelty",
     "path": "research_context/EXTERNAL_TRIAGE.md",
-    "namt_commit": "35b91bf75ed50ed279c0ce973ac458193c543dea"
+    "namt_commit": "35b91bf75ed50ed279c0ce973ac458193c543dea",
+    "followup": {
+      "ref": "notes",
+      "path": "sci_method/paper_notes/R1_CALIBRATION_FEASIBILITY.md"
+    }
   }
 }
