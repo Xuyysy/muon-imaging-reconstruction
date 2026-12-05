@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - "codex/science-automation-v1"
+      - "research/integration"
   workflow_dispatch:
 
 permissions:
