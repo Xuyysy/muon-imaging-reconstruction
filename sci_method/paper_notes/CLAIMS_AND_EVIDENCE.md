@@ -62,7 +62,36 @@
 | 来源 | [B2阶段0 README](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/b57ba0e8bbe2c930a7b473a34a0d90901708bda1/sci_method/studies/ml-credibility-stage0-001/README.md)、[NEXT_STAGE_PLAN.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/b57ba0e8bbe2c930a7b473a34a0d90901708bda1/sci_method/studies/ml-credibility-stage0-001/NEXT_STAGE_PLAN.md)及本轮研究问题登记。 |
 | 负面/风险 | 固定候选无关审查器的结果不因 CNN 前端改变；候选由 ML 根据同一图像选择后再检验会有选择后偏差；训练先验不能恢复不可辨识信息。MINT、NAMT/RHMT、Bayesian/MAP、神经场与不确定性文献已构成近邻，不能把“使用神经网络/物理损失/UQ”单独作为新颖性证据。 |
 | 尚缺少 | 一般复合结构检验有效性、独立候选选择风险控制、对经典 MAP 候选方法的独立增益、全流程成本核算、按独立母场景隔离的外部测试、Geant4/真实数据适用性，以及更新文献矩阵后的创新性审查。 |
-| 当前可用表述 | 可以写作研究问题与待验证假设；不得表述为已实现、已训练、性能提升、可靠性已证明或已通过真实数据验证。2026-10-27 批准的非神经可行性关卡只标记为“已批准、待结果”。 |
+| 当前可用表述 | 可以写作研究问题与待验证假设；不得表述为已实现、已训练、性能提升、可靠性已证明或已通过真实数据验证。非神经可行性关卡已完成，结论B：暂不训练；详见 E6–E9。 |
+
+## E6 — 受限单 ROI 有限样本检验与经典 LR
+- **等级：**限定模型内证明、确定性概率计算。已知正定背景协方差、已知半正定材料响应、独立零均值 Gaussian、已知路径/动量、非负单参数且零假设 u≤u* 时，Q 被 χ²(4N) 随机支配，边界精确、内部通常保守。
+- **数值对照：**N=20、σ_hit=0.3 mm、α=0.025、u=3 时，Q 功效约 0.60817312，预设简单备择 LR 约 0.76535559；固定备择上的经典 NP 最优性不能推广为任意备择最优。
+- **证据：**[STATISTICAL_TEST_REVIEW.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/STATISTICAL_TEST_REVIEW.md)；[results/run-001/analytical_checks.json](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/results/run-001/analytical_checks.json)。
+- **边界：**未知背景、多参数共享路径、带符号对比、选择后检验、非 Gaussian 与真实 Geant4 不获此自动保证。经典统计原理的应用不等于 SCI 新颖性。
+
+## E7 — H1 学习候选排序尚无训练依据
+- **等级：**六个人工母场景、每场景128次充分统计量合成重复；八个横向互斥 ROI，固定模型，审查预算2，非 Geant4。
+- **结果：**强增强场景中 score/MAP 到条件 Oracle 期望发现上界的差约0.01929个真支持 ROI/次；弱信号、高误差场景的 Oracle 绝对发现能力亦低。拆分与全族保护各有功效代价；本模型内的保证不自动推广至共享路径或未知背景。
+- **证据：**[CANDIDATE_BUDGET_REVIEW.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/CANDIDATE_BUDGET_REVIEW.md)；[results/run-001/candidate_summary.json](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/results/run-001/candidate_summary.json)。
+- **边界：**Oracle 使用真值，只是评价上界，不是可实现提议器；不存在已验证的 ML 独立增益、跨母场景泛化或真实审查成本瓶颈。
+
+## E8 — H2 学习初值暂无成本依据
+- **等级：**确定性微型协方差 MLE 求解计时，八参数。
+- **结果：**普通初值约17.557 ms，含公共粗拟合的 warm start 约20.199 ms；当前问题没有充分训练摊销依据。
+- **证据：**[SOLVER_COST_REVIEW.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/SOLVER_COST_REVIEW.md)；[results/run-001/solver_cost.json](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/results/run-001/solver_cost.json)。
+- **边界：**不是大型三维 TV-MAP、Geant4 或实际 ML 性能。暂缓，不宣称学习加速一般无效。
+
+## E9 — 模型失配可能破坏有限样本错误率保证
+- **等级：**整体协方差乘法失配的确定性解析反例，非实测。
+- **结果：**真零假设协方差为1.05C*，但按C*校准；N=40、名义α=0.025时实际拒绝率约0.067351。固定正失配时，增加样本不能恢复名义保证。
+- **证据：**[AUTONOMOUS_EXPLORATION.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/AUTONOMOUS_EXPLORATION.md)；[STATISTICAL_TEST_REVIEW.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/STATISTICAL_TEST_REVIEW.md)。
+- **边界：**不能解释为位置误差标准差增加5%或真实装置误报率。有限独立标定的协方差上包络、精确尺度比等仅是下一候选，必须查新和与强经典方法比较，尚未验证增量。
+
+## 阶段1审查决策和复现范围
+- 2026-10-29 非神经关卡交付：[`7626414`](https://github.com/Xuyysy/muon-imaging-reconstruction/commit/7626414945133244d39842abd45cfc7033f700be)，主建议B：暂不训练，H1/H2暂缓；[NEXT_DECISION.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/NEXT_DECISION.md)。
+- 归档报告20项 study-local 测试通过、1536种子部件及6144决策记录重放一致；失败和修正记录保留，[VERIFICATION.md](https://github.com/Xuyysy/muon-imaging-reconstruction/blob/7626414945133244d39842abd45cfc7033f700be/sci_method/studies/ml-nonneural-feasibility-001/VERIFICATION.md)。此前独立审查核对数学与关键概率，但没有独立完整重放全部实验。
+- 六个旧低预算场景、真实 Geant4 方法迁移、独立母场景确认、神经训练仍未运行；阶段1不是新 SCI 方法或成功算法验证。2026-12-05 仅同步论文材料，不新增科学实验。
 
 ## 文献与证据使用提示
 
